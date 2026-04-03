@@ -22,7 +22,7 @@ RUN gcc -O2 -static -o /usr/local/concourse/bin/init /tmp/init.c && rm /tmp/init
 COPY . .
 
 # build 'concourse' binary
-RUN go build -gcflags=all="-N -l" -o /usr/local/concourse/bin/concourse \
+RUN go build -ldflags="-w -s -X github.com/concourse/concourse.Version=${VERSION:-dev}" -trimpath -o /usr/local/concourse/bin/concourse \
       ./cmd/concourse
 
 
